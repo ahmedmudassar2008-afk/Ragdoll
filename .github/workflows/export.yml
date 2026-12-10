@@ -11,8 +11,9 @@ jobs:
         run: unzip -q *.zip -d proj
       - name: Setup templates
         run: |
-          mkdir -v -p ~/.local/share/godot/export_templates/
-          mv /root/.local/share/godot/export_templates/${GODOT_VERSION}.stable ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          mkdir -p ~/.local/share/godot
+          cp -r /root/.local/share/godot/export_templates ~/.local/share/godot/ || true
+          ls ~/.local/share/godot/export_templates
       - name: Export
         run: |
           cd proj
